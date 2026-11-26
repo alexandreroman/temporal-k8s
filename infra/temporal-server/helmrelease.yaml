@@ -145,6 +145,15 @@ spec:
     web:
       enabled: true
       replicaCount: 1
+      # Chart 1.7.0 defaults to UI 2.54.1, which
+      # Chrome 158+ renders as a blank page (CSP
+      # blocks the app's dynamic imports); 2.56.4
+      # fixes it (temporalio/ui#4126). UI 2.57+
+      # needs a newer Temporal API than
+      # Server 1.32.x supports.
+      image:
+        repository: temporalio/ui
+        tag: 2.56.4
       resources:
         requests:
           cpu: 25m
